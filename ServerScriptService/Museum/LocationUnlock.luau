@@ -31,17 +31,8 @@ do
 end
 
 if not cfg then
-	warn("[LocationUnlock] MuseumConfig missing; using fallback defaults")
-	cfg = {
-		Locations = {
-			{ Id = "egypt", Name = "Египет", Cost = 200, Currency = "Coins", BarrierAttribute = "IsEgyptBarrier" },
-			{ Id = "aztec", Name = "Ацтеки", Cost = 1000, Currency = "Coins", BarrierAttribute = "IsAztecBarrier" },
-			{ Id = "rome", Name = "Рим", Cost = 4000, Currency = "Coins", BarrierAttribute = "IsRomeBarrier" },
-			{ Id = "china", Name = "Китай", Cost = 10000, Currency = "Coins", BarrierAttribute = "IsChinaBarrier" },
-			{ Id = "hyperborea", Name = "Гиперборея", Cost = 200, Currency = "Coins", BarrierAttribute = "IsHyperboreaBarrier" },
-			{ Id = "atlantis", Name = "Атлантида", Cost = 1000, Currency = "Coins", BarrierAttribute = "IsAtlantisBarrier" },
-		},
-	}
+	warn("[LocationUnlock] MuseumConfig missing; using MuseumDefaults")
+	cfg = require(RS:WaitForChild("Shared"):WaitForChild("MuseumDefaults"))
 end
 
 if not SE or not DS then

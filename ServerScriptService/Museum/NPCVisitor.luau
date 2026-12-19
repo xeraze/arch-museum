@@ -3,13 +3,8 @@ local RS = game:GetService("ReplicatedStorage")
 local SSS = game:GetService("ServerScriptService")
 local PathfindingService = game:GetService("PathfindingService")
 
-local digCfg, musCfg, SE, DS
+local musCfg, SE, DS
 do
-	local ok, mod = pcall(function() return RS:WaitForChild("Shared"):WaitForChild("DigConfig") end)
-	if ok and mod and mod:IsA("ModuleScript") then
-		local s, r = pcall(function() return require(mod) end)
-		if s then digCfg = r else warn("[NPCVisitor] require DigConfig failed:", r) end
-	else warn("[NPCVisitor] DigConfig missing") end
 	local ok2, mod2 = pcall(function() return RS:WaitForChild("Shared"):WaitForChild("MuseumConfig") end)
 	if ok2 and mod2 and mod2:IsA("ModuleScript") then
 		local s, r = pcall(function() return require(mod2) end)
@@ -27,13 +22,9 @@ do
 	else warn("[NPCVisitor] ArtifactDataStore missing") end
 end
 
-if not digCfg then
-	warn("[NPCVisitor] DigConfig missing; using fallback")
-	digCfg = { NPC = {} }
-end
 if not musCfg then
-	warn("[NPCVisitor] MuseumConfig missing; using fallback")
-	musCfg = { NPC = { SpawnInterval = {10,25}, ViewTime = {5,15}, IncomePerVisit = {10,50}, MaxVisitors = 3 } }
+	warn("[NPCVisitor] MuseumConfig missing; using MuseumDefaults")
+	musCfg = require(RS:WaitForChild("Shared"):WaitForChild("MuseumDefaults"))
 end
 if not SE or not DS then
 	warn("[NPCVisitor] Critical modules missing; aborting NPCVisitor")

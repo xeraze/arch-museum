@@ -46,15 +46,8 @@ if not digCfg then
 end
 
 if not musCfg then
-	warn("[MuseumServer] MuseumConfig require failed; using fallback defaults")
-	musCfg = {
-		Income = { BaseRate = 1, ShelfMultipliers = {1,1.5,2,3}, CollectInterval = 30, CollectCooldown = 0 },
-		Pedestals = { StartingSlots = 3, MaxSlots = 12 },
-		Locations = {},
-		NPC = { SpawnInterval = {10,25}, ViewTime = {5,15}, IncomePerVisit = {10,50}, MaxVisitors = 3 },
-		RarityIncomeMultiplier = { Common=1, Rare=2, Epic=4, Legendary=8 },
-		IntegrityMultiplier = { Threshold = 0.5, Bonus = 1.5, Penalty = 0.5 },
-	}
+	warn("[MuseumServer] MuseumConfig require failed; using MuseumDefaults")
+	musCfg = require(RS:WaitForChild("Shared"):WaitForChild("MuseumDefaults"))
 end
 
 if not SE or not DS then
