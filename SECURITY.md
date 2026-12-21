@@ -1,9 +1,5 @@
 # Security Policy
 
-## About this repository
-
-Source code of the Roblox game Archeology Museum (Luau) - digging excavation mounds, collecting artifacts, exhibiting them in the museum, in-game economy and NPC visitors.
-
 ## Supported Versions
 
 Only the latest code on the default branch receives security fixes. Older versions, forks and archived copies are provided as-is.
